@@ -1,17 +1,16 @@
 import { Button } from '../atoms/Button'
 
 interface PaginationProps {
+  label?: string
   page: number
   totalPages: number
   isLoading: boolean
   onPageChange: (page: number) => void
 }
 
-export function Pagination({ page, totalPages, isLoading, onPageChange }: PaginationProps) {
-  
-
+export function Pagination({ label = 'Paginación', page, totalPages, isLoading, onPageChange }: PaginationProps) {
   return (
-    <nav aria-label="Paginación" className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+    <nav aria-label={label} className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
       <Button disabled={isLoading || page <= 1} onClick={() => onPageChange(page - 1)}>
         Anterior
       </Button>
