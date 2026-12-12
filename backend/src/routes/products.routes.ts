@@ -18,5 +18,6 @@ export class ProductRoutes {
 
         return router;
     }
+
 }
 
